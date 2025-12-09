@@ -3,7 +3,13 @@
     "allow": [
       "Bash(git init:*)",
       "Bash(git remote add:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git config:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Phase 0 - Project Setup & Infrastructure\n\nComplete Phase 0 (6/6 tasks):\n- Created root CMakeLists.txt with C++20, MSVC optimizations, feature flags\n- Created vcpkg manifest for dependency management\n- Implemented feature flags system with load/save, presets\n- Implemented Windows platform abstraction (timer, CPU detection, memory info)\n- Created complete directory structure for all modules\n- Created subdirectory CMakeLists.txt for all components\n- Added minimal main.cpp with SDL2 window and feature flag demo\n- Added README.md and default config\n\nArchitecture:\n- Clean separation of concerns (core, logic, graphics, audio, threading, legacy)\n- Feature flag system for runtime configuration\n- Platform abstraction for Windows-specific functionality\n- Build system ready for Vulkan, SDL2, testing frameworks\n\nAll features default to OFF for backward compatibility.\nSIMD optimizations default to ON (safe).\n\n🤖 Generated with Claude Code\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(vcpkg --version:*)",
+      "Bash(vcpkg list:*)",
+      "Bash(vcpkg install:*)",
+      "Bash(curl:*)"
     ],
     "deny": [],
     "ask": []
