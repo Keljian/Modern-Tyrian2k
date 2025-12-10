@@ -2,27 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
   "name": "opentyrian-modern",
   "version": "1.0.0",
-  "description": "Modernized OpenTyrian with Vulkan, enhanced audio, and 144Hz support",
+  "description": "Modernized OpenTyrian with SDL3 and enhanced features",
   "homepage": "https://github.com/Keljian/Modern-Tyrian2k",
   "supports": "windows & x64",
   "dependencies": [
-    "sdl2",
     "glm",
-    "stb",
-    {
-      "name": "vulkan",
-      "features": ["headers", "loader"]
-    },
-    "vulkan-memory-allocator",
-    "spirv-cross",
-    "openal-soft",
-    {
-      "name": "catch2",
-      "version>=": "3.5.0"
-    },
-    {
-      "name": "benchmark",
-      "version>=": "1.8.0"
-    }
+    "zlib",
+    "nlohmann-json"
   ]
 }

@@ -68,3 +68,16 @@ vcpkg_installed/
 # User config
 config/user_*.cfg
 *.save
+
+# Temporary directories and external dependencies
+temp_opentyrian/
+SDL3/
+
+# Test outputs
+tools/sprite_upscaler/demo_*/
+tools/sprite_upscaler/extracted_*/
+tools/sprite_upscaler/pipeline_*/
+tools/sprite_upscaler/test_*/
+tools/sprite_upscaler/*.html
+tools/sprite_upscaler/*.png
+tools/sprite_upscaler/*.json

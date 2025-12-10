@@ -50,9 +50,39 @@ option(ENABLE_SIMD "Enable SIMD optimizations" ON)
 option(ENABLE_TESTS "Build test suite" ON)
 option(ENABLE_BENCHMARKS "Build benchmarks" ON)
 
+# SDL3 local installation path (x64)
+set(SDL3_DIR "${CMAKE_SOURCE_DIR}/SDL3/cmake" CACHE PATH "Path to SDL3 CMake config")
+list(APPEND CMAKE_PREFIX_PATH "${CMAKE_SOURCE_DIR}/SDL3")
+
 # Find packages
-find_package(SDL2 CONFIG REQUIRED)
-find_package(glm CONFIG REQUIRED)
+find_package(SDL3 CONFIG REQUIRED)
+message(STATUS "Found SDL3: ${SDL3_DIR}")
+
+# Optional dependencies - make them truly optional
+find_package(glm CONFIG)
+if(NOT glm_FOUND)
+    message(WARNING "GLM not found - some math features may be disabled")
+endif()
+
+find_package(ZLIB)
+if(NOT ZLIB_FOUND)
+    message(WARNING "ZLIB not found - compression features may be disabled")
+endif()
+
+find_package(nlohmann_json CONFIG)
+if(NOT nlohmann_json_FOUND)
+    message(WARNING "nlohmann_json not found - JSON features may be disabled")
+endif()
+
+find_package(stb CONFIG)
+if(NOT stb_FOUND)
+    message(WARNING "stb not found - some image loading features may be disabled")
+endif()
+
+find_package(OpenAL CONFIG)
+if(NOT OpenAL_FOUND)
+    message(WARNING "OpenAL not found - spatial audio features may be disabled")
+endif()
 
 if(ENABLE_VULKAN)
     find_package(Vulkan)
@@ -82,6 +112,7 @@ endif()
 
 # Include directories
 include_directories(${CMAKE_SOURCE_DIR}/src)
+include_directories(${CMAKE_SOURCE_DIR}/SDL3/include)
 
 if(ENABLE_VULKAN AND Vulkan_FOUND)
     include_directories(${Vulkan_INCLUDE_DIRS})
@@ -93,6 +124,8 @@ add_subdirectory(src/logic)
 add_subdirectory(src/graphics)
 add_subdirectory(src/audio)
 add_subdirectory(src/threading)
+add_subdirectory(src/ui)
+add_subdirectory(src/save)
 add_subdirectory(src/legacy)
 
 if(ENABLE_TESTS)
@@ -111,11 +144,32 @@ target_link_libraries(OpenTyrian PRIVATE
     GraphicsEngine
     AudioEngine
     Threading
+    OpenTyrianUI
+    OpenTyrianSave
     Legacy
-    SDL2::SDL2main
-    SDL2::SDL2
-    glm::glm
+    SDL3::SDL3
 )
+
+# Link optional dependencies if found
+if(glm_FOUND)
+    target_link_libraries(OpenTyrian PRIVATE glm::glm)
+endif()
+
+if(ZLIB_FOUND)
+    target_link_libraries(OpenTyrian PRIVATE ZLIB::ZLIB)
+endif()
+
+if(nlohmann_json_FOUND)
+    target_link_libraries(OpenTyrian PRIVATE nlohmann_json::nlohmann_json)
+endif()
+
+if(stb_FOUND)
+    target_link_libraries(OpenTyrian PRIVATE stb::stb)
+endif()
+
+if(OpenAL_FOUND)
+    target_link_libraries(OpenTyrian PRIVATE OpenAL::OpenAL)
+endif()
 
 if(ENABLE_VULKAN AND Vulkan_FOUND)
     target_link_libraries(OpenTyrian PRIVATE Vulkan::Vulkan)
@@ -142,12 +196,12 @@ add_custom_command(TARGET OpenTyrian POST_BUILD
     COMMENT "Creating config directory"
 )
 
-# Copy SDL2 DLL to output directory
+# Copy SDL3 DLL to output directory (x64)
 add_custom_command(TARGET OpenTyrian POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        $<TARGET_FILE:SDL2::SDL2>
+        "${CMAKE_SOURCE_DIR}/SDL3/lib/x64/SDL3.dll"
         $<TARGET_FILE_DIR:OpenTyrian>
-    COMMENT "Copying SDL2 DLL"
+    COMMENT "Copying SDL3 DLL from local x64 installation"
 )
 
 # Status messages

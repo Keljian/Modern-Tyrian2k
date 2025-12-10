@@ -3,6 +3,7 @@
 #include <iostream>
 #include <thread>
 #include <intrin.h>
+#include <SDL3/SDL.h>
 
 namespace tyrian::platform {
 
@@ -146,5 +147,82 @@ void enableVirtualTerminal() {
         }
     }
 }
+
+// SDL3-specific platform functions
+namespace sdl3_platform {
+
+// Initialize SDL3 with proper error handling
+bool initializeSDL3() {
+    // Set SDL3 hints for optimal performance (SDL3 API)
+    SDL_SetHint(SDL_HINT_RENDER_DRIVER, "direct3d11");
+    SDL_SetHint(SDL_HINT_RENDER_VSYNC, "1");
+    // Note: SDL3 removed some hints - using only those that exist
+
+    // Initialize SDL3
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) {
+        std::cerr << "[SDL3] Failed to initialize: " << SDL_GetError() << "\n";
+        return false;
+    }
+
+    std::cout << "[SDL3] Initialized successfully\n";
+    return true;
+}
+
+// Get SDL3 video driver info
+std::string getVideoDriverInfo() {
+    const char* driver = SDL_GetCurrentVideoDriver();
+    std::cout << "[SDL3] Video driver: " << (driver ? driver : "Unknown") << "\n";
+    
+    // List available drivers
+    int numDrivers = SDL_GetNumVideoDrivers();
+    std::cout << "[SDL3] Available drivers:\n";
+    for (int i = 0; i < numDrivers; i++) {
+        std::cout << "  " << i << ": " << SDL_GetVideoDriver(i) << "\n";
+    }
+    
+    return driver ? std::string(driver) : "Unknown";
+}
+
+// Get SDL3 audio driver info
+std::string getAudioDriverInfo() {
+    const char* driver = SDL_GetCurrentAudioDriver();
+    std::cout << "[SDL3] Audio driver: " << (driver ? driver : "Unknown") << "\n";
+    
+    // List available drivers
+    int numDrivers = SDL_GetNumAudioDrivers();
+    std::cout << "[SDL3] Available drivers:\n";
+    for (int i = 0; i < numDrivers; i++) {
+        std::cout << "  " << i << ": " << SDL_GetAudioDriver(i) << "\n";
+    }
+    
+    return driver ? std::string(driver) : "Unknown";
+}
+
+// Get display information
+void getDisplayInfo() {
+    SDL_DisplayID primaryDisplay = SDL_GetPrimaryDisplay();
+    const SDL_DisplayMode* mode = SDL_GetCurrentDisplayMode(primaryDisplay);
+    
+    if (mode) {
+        std::cout << "[SDL3] Primary display: " << mode->w << "x" << mode->h 
+                  << " @ " << mode->refresh_rate << "Hz\n";
+        std::cout << "[SDL3] Display format: " << SDL_GetPixelFormatName(mode->format) << "\n";
+    }
+}
+
+// Check for SDL3 features
+void checkSDL3Features() {
+    std::cout << "[SDL3] Feature checking (placeholder - SDL3 API changed)\n";
+    // Note: SDL3 removed many of these functions
+    // TODO: Update to use SDL3's new GPU API when implementing Vulkan renderer
+}
+
+// Cleanup SDL3
+void cleanupSDL3() {
+    SDL_Quit();
+    std::cout << "[SDL3] Shutdown complete\n";
+}
+
+} // namespace sdl3_platform
 
 } // namespace tyrian::platform

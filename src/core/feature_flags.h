@@ -26,6 +26,9 @@ struct FeatureFlags {
     // Threading features
     bool useMultithreading = false;
     bool useJobSystem = false;
+    
+    // Game logic features
+    bool useAuthenticLogic = false;  // Use exact OpenTyrian logic
 
     // Performance features
     bool useSIMD = true;  // Safe default
@@ -51,6 +54,7 @@ struct FeatureFlags {
 
 private:
     std::unordered_map<std::string, bool*> m_featureMap;
+    mutable std::once_flag m_featureMapBuilt;
     void buildFeatureMap();
 };
 

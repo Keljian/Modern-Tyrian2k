@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <string>
 
+// Forward declare SDL3 types
+struct SDL_Window;
+
 namespace tyrian::platform {
 
 // High-resolution timer
@@ -49,5 +52,15 @@ void setRealtimeThread();
 
 // Console helpers
 void enableVirtualTerminal();
+
+// SDL3-specific platform functions
+namespace sdl3_platform {
+    bool initializeSDL3();
+    std::string getVideoDriverInfo();
+    std::string getAudioDriverInfo();
+    void getDisplayInfo();
+    void checkSDL3Features();
+    void cleanupSDL3();
+}
 
 } // namespace tyrian::platform

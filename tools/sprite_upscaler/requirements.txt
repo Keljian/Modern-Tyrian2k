@@ -1,8 +1,20 @@
+# PyTorch (CUDA support)
 torch>=2.0.0
 torchvision>=0.15.0
+
+# Image processing
 numpy>=1.24.0
 Pillow>=10.0.0
 opencv-python>=4.8.0
+
+# AI upscaling
 realesrgan>=0.3.0
 basicsr>=1.4.2
+facexlib>=0.3.0
+gfpgan>=1.3.8
+
+# Utilities
 tqdm>=4.65.0
+
+# Optional: For model downloads
+wget>=3.2

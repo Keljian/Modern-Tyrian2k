@@ -11,7 +11,7 @@ Tyrian stores sprites in .shp files with a custom format:
 import argparse
 import struct
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Tuple, Optional, Dict, Any
 from PIL import Image
 import json
 
@@ -80,7 +80,7 @@ class SpriteSheet:
             except Exception as e:
                 print(f"Warning: Failed to extract sprite {i} from {self.path.name}: {e}")
 
-    def extract_sprite(self, data: bytes, offset: int, index: int) -> dict:
+    def extract_sprite(self, data: bytes, offset: int, index: int) -> Optional[Dict[str, Any]]:
         """Extract a single sprite at the given offset."""
         if offset >= len(data):
             return None
@@ -122,7 +122,9 @@ class SpriteSheet:
 
                 for _ in range(count):
                     if x < width and y < height:
-                        pixels[x, y] = self.palette.get_color(color_idx)
+                        color = self.palette.get_color(color_idx)
+                        if color:
+                            pixels[x, y] = color
                         x += 1
             else:  # Literal pixels
                 count = byte
@@ -131,7 +133,9 @@ class SpriteSheet:
                         break
                     if x < width and y < height:
                         color_idx = data[pos]
-                        pixels[x, y] = self.palette.get_color(color_idx)
+                        color = self.palette.get_color(color_idx)
+                        if color:
+                            pixels[x, y] = color
                         x += 1
                     pos += 1
 

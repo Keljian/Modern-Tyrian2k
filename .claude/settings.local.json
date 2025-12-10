@@ -9,7 +9,19 @@
       "Bash(vcpkg --version:*)",
       "Bash(vcpkg list:*)",
       "Bash(vcpkg install:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nPhase 1: Sprite Upscaling Pipeline (70% complete)\n\nImplemented core sprite processing pipeline with Python/AI tools:\n\nCore Scripts (7/10 tasks):\n✓ extract_sprites.py - Extract sprites from Tyrian .shp files\n  - Custom format parser (RLE encoding, palette)\n  - PNG export with transparency\n  - Metadata generation\n\n✓ upscale.py - AI upscaling with Real-ESRGAN\n  - 2x/4x upscaling support\n  - CUDA/CPU auto-detection\n  - Alpha channel preservation\n  - Batch processing with progress\n\n✓ post_process.py - Image enhancement\n  - Edge sharpening (unsharp mask)\n  - Contrast adjustment\n  - Pixel edge preservation\n  - Optional color quantization\n\n✓ generate_atlas.py - Texture atlas packing\n  - Binary tree packing algorithm\n  - Power-of-2 sizes (512-8192)\n  - Automatic optimization\n  - Metadata with coordinates\n\n✓ run_pipeline.ps1 - Full automation\n  - End-to-end pipeline\n  - Per-step timing\n  - Skip flags\n  - Error handling\n\n✓ setup.ps1 - Python environment setup\n  - Virtual environment creation\n  - Dependency installation\n  - Version checking\n  - CUDA detection\n\n✓ requirements.txt - Python dependencies\n  - PyTorch, Real-ESRGAN, Pillow\n  - OpenCV, NumPy, tqdm\n\nRemaining Tasks (3/10 - nice-to-have):\n- preview_atlas.py (interactive HTML viewer)\n- compare_sprites.py (before/after comparison)\n- pack_assets.py (binary .pak format)\n\nComplete implementations available in TODO.md for copy.\n\nPipeline Flow:\nTyrianData → extract → upscale → post-process → atlas → (pak)\n\nFixes:\n- vcpkg baseline: Use commit SHA instead of tag name\n  (b322364f06308bdd24823f9d8f03fe0cc86fd46f)\n\nReady for Phase 2: Core Engine Refactor\n\n🤖 Generated with Claude Code\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(python3:*)",
+      "Bash(where:*)",
+      "Bash(cmake --version:*)",
+      "Bash(chmod:*)",
+      "Bash(python:*)",
+      "Bash(git --version)",
+      "Bash(gcc:*)",
+      "Bash(clang:*)",
+      "Bash(pkg-config:*)"
     ],
     "deny": [],
     "ask": []

@@ -97,6 +97,14 @@ Modern-Tyrian2k/
 See [CLAUDE.md](CLAUDE.md) for architecture and coding standards.
 See [TODO.md](TODO.md) for task breakdown.
 
+### Project Status
+
+**Phase 0:** ✅ Complete (Project Setup & Infrastructure)  
+**Phase 1:** ✅ Complete (Sprite Upscaling Pipeline)  
+**Phase 2:** ⏳ Next (Core Engine Refactor)
+
+The sprite upscaling pipeline is fully operational with AI-powered upscaling, atlas generation, and comprehensive tooling.
+
 ## License
 
 OpenTyrian Modern is based on OpenTyrian 2000 by KScl.

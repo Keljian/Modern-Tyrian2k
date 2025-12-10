@@ -1,10 +1,9 @@
+# Legacy library - placeholder for future legacy OpenTyrian code
+# Will contain: sdl_renderer.cpp, xbrz_scaler.cpp, lds_play.cpp, loudness.cpp
+
 add_library(Legacy STATIC
-    # Placeholder - will add files as we implement
+    placeholder.cpp
 )
 
 target_include_directories(Legacy PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(Legacy PUBLIC OpenTyrianCore SDL2::SDL2)
-
-# Create placeholder file so library can build
-file(WRITE ${CMAKE_CURRENT_SOURCE_DIR}/placeholder.cpp "// Placeholder\n")
-target_sources(Legacy PRIVATE placeholder.cpp)
+target_link_libraries(Legacy PUBLIC OpenTyrianCore SDL3::SDL3)

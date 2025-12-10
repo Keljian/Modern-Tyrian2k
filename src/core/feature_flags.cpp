@@ -172,11 +172,12 @@ void FeatureFlags::set(std::string_view featureName, bool value) {
 }
 
 bool FeatureFlags::get(std::string_view featureName) const {
-    // Need mutable access to build map - use const_cast for read-only access pattern
-    auto* self = const_cast<FeatureFlags*>(this);
-    self->buildFeatureMap();
-    auto it = self->m_featureMap.find(std::string(featureName));
-    return (it != self->m_featureMap.end()) ? *(it->second) : false;
+    // Build feature map if needed (thread-safe lazy initialization)
+    std::call_once(m_featureMapBuilt, [this]() {
+        const_cast<FeatureFlags*>(this)->buildFeatureMap();
+    });
+    auto it = m_featureMap.find(std::string(featureName));
+    return (it != m_featureMap.end()) ? *(it->second) : false;
 }
 
 void FeatureFlags::applyPreset(std::string_view presetName) {

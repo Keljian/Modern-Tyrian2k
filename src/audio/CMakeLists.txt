@@ -1,10 +1,10 @@
 add_library(AudioEngine STATIC
-    # Placeholder - will add files as we implement
+    audio_engine.cpp
 )
 
 target_include_directories(AudioEngine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(AudioEngine PUBLIC OpenTyrianCore SDL2::SDL2)
+target_link_libraries(AudioEngine PUBLIC OpenTyrianCore SDL3::SDL3)
 
-# Create placeholder file so library can build
-file(WRITE ${CMAKE_CURRENT_SOURCE_DIR}/placeholder.cpp "// Placeholder\n")
-target_sources(AudioEngine PRIVATE placeholder.cpp)
+if(ENABLE_MODERN_AUDIO)
+    target_compile_definitions(AudioEngine PUBLIC TYRIAN_MODERN_AUDIO_ENABLED)
+endif()
